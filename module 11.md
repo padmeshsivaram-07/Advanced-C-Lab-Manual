@@ -12,10 +12,41 @@ Algorithm:
 5.	Call the max_of_four function with the input integers and store the result in the greater variable
  
 Program:
-//type your code here
+```python
+#include <stdio.h>
+
+int max_of_four(int a, int b, int c, int d)
+{
+    if (a > b && a > c && a > d)
+        return a;
+    else if (b > c && b > d)
+        return b;
+    else if (c > d)
+        return c;
+    else
+        return d;
+}
+
+int main()
+{
+    int n1, n2, n3, n4, greater;
+
+    printf("Enter four numbers: ");
+    scanf("%d %d %d %d", &n1, &n2, &n3, &n4);
+
+    greater = max_of_four(n1, n2, n3, n4);
+
+    printf("Greatest number = %d", greater);
+
+    return 0;
+}
+```
 
 Output:
-//paste your output here
+
+
+<img width="400" height="166" alt="image" src="https://github.com/user-attachments/assets/732335a2-a6d9-408d-b950-dd44c4364350" />
+
 
 Result:
 Thus, the program  that create a function to find the greatest number is verified successfully.
@@ -36,10 +67,47 @@ Algorithm:
 7.	Call the calculate_the_max function with input values.
  
 Program:
-//type your code here
+```python
+#include <stdio.h>
+
+void calculate_the_max(int n, int k)
+{
+    int i, j, a = 0, o = 0, x = 0;
+
+    for (i = 1; i <= n; i++)
+    {
+        for (j = i + 1; j <= n; j++)
+        {
+            if ((i & j) < k && (i & j) > a)
+                a = i & j;
+
+            if ((i | j) < k && (i | j) > o)
+                o = i | j;
+
+            if ((i ^ j) < k && (i ^ j) > x)
+                x = i ^ j;
+        }
+    }
+
+    printf("%d\n%d\n%d", a, o, x);
+}
+
+int main()
+{
+    int n, k;
+
+    scanf("%d %d", &n, &k);
+
+    calculate_the_max(n, k);
+
+    return 0;
+}
+```
 
 Output:
-//paste your output here
+
+<img width="180" height="211" alt="image" src="https://github.com/user-attachments/assets/50641655-91e9-49cd-acc8-b81521b1e427" />
+
 
 Result:
 Thus, the program to print the maximum values for the AND, OR and XOR comparisons
@@ -59,10 +127,49 @@ Algorithm:
 5.	Use a for loop to iterate over the queries.
  
 Program:
-//type your code here
+```python
+#include <stdio.h>
+
+int main()
+{
+    int noshel, noque;
+    int shelarr[100][100] = {0};
+    int nobookarr[100] = {0};
+    int i, s, t, k, c;
+
+    scanf("%d %d", &noshel, &noque);
+
+    for (i = 0; i < noque; i++)
+    {
+        scanf("%d", &k);
+
+        if (k == 1)
+        {
+            scanf("%d %d", &s, &t);
+
+            nobookarr[s]++;
+            shelarr[s][nobookarr[s]] = t;
+        }
+        else if (k == 2)
+        {
+            scanf("%d %d", &s, &t);
+            shelarr[s][t] = 0;
+        }
+        else if (k == 3)
+        {
+            scanf("%d %d", &s, &t);
+            printf("%d\n", shelarr[s][t]);
+        }
+    }
+
+    return 0;
+}
+```
 
 Output:
-//paste your output here
+
+<img width="185" height="332" alt="image" src="https://github.com/user-attachments/assets/7a0b727c-35d6-4fad-93ee-389326056631" />
+
 
 
 Result:
@@ -86,10 +193,34 @@ Algorithm:
 
 
 Program:
-//type your code here
+```python
+#include <stdio.h>
+
+int main()
+{
+    int n, i, sum = 0;
+    int a[100];
+
+    printf("Enter number of elements: ");
+    scanf("%d", &n);
+
+    for (i = 0; i < n; i++)
+    {
+        scanf("%d", &a[i]);
+        sum = sum + a[i];
+    }
+
+    printf("Sum = %d", sum);
+
+    return 0;
+}
+```
 
 Output:
-//paste your output here
+
+
+<img width="362" height="202" alt="image" src="https://github.com/user-attachments/assets/1e8ee051-ea45-43f7-a274-741b81cf8135" />
+
 
  
 
@@ -120,10 +251,36 @@ o	If a character is not a space, it may belong to a word. If it's the first non-
 
 
 Program:
-//type your code here
+```python
+#include <stdio.h>
+
+int main()
+{
+    char s[200];
+    int i, count = 0;
+
+    printf("Enter a sentence: ");
+    scanf(" %[^\n]", s);
+
+    for (i = 0; s[i] != '\0'; i++)
+    {
+        if (s[i] != ' ' && (i == 0 || s[i - 1] == ' '))
+        {
+            count++;
+        }
+    }
+
+    printf("Number of words = %d", count);
+
+    return 0;
+}
+```
 
 Output:
-//paste your output here
+
+
+<img width="525" height="132" alt="image" src="https://github.com/user-attachments/assets/dc80bed1-7336-45ce-852c-502045d7c350" />
+
 
 
 
