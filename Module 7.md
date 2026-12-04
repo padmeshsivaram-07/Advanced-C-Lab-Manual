@@ -51,6 +51,8 @@ int main()
 
 ```
 Output:
+
+
 <img width="396" height="303" alt="image" src="https://github.com/user-attachments/assets/94915534-2845-4fad-9bef-457853d4f7b0" />
 
 
@@ -109,6 +111,8 @@ int main()
 
 
 Output:
+
+
 
 <img width="400" height="220" alt="image" src="https://github.com/user-attachments/assets/eebdeb1f-49ad-480b-8c4c-be3cfb6be679" />
 
@@ -176,6 +180,8 @@ int main()
 
 
 Output:
+
+
 
 <img width="471" height="288" alt="image" src="https://github.com/user-attachments/assets/70403c46-fdd4-4edf-9928-f7e1436ec9a3" />
 
@@ -249,6 +255,8 @@ int main()
 
 
 Output:
+
+
 <img width="567" height="392" alt="image" src="https://github.com/user-attachments/assets/b9053012-bc45-4582-a286-fb93242caca8" />
 
 
@@ -344,6 +352,7 @@ int main()
 
 
 Output:
+
 
 <img width="433" height="446" alt="image" src="https://github.com/user-attachments/assets/7649c8c9-c08f-4974-b67c-0d5e23ca60de" />
 
