@@ -15,13 +15,45 @@ Else
 6.	Return 0
  
 Program:
+```python
+#include <stdio.h>
 
-//type your code here
+struct eligible
+{
+    int age;
+    char n[50];
+};
 
+int main()
+{
+    struct eligible e;
 
+    printf("Enter name: ");
+    scanf("%s", e.n);
+
+    printf("Enter age: ");
+    scanf("%d", &e.age);
+
+    if (e.age <= 6)
+    {
+        printf("Vaccine Eligibility: No\n");
+    }
+    else
+    {
+        printf("Vaccine Eligibility: Yes\n");
+    }
+
+    printf("Name: %s\n", e.n);
+    printf("Age: %d\n", e.age);
+
+    return 0;
+}
+
+```
 Output:
+<img width="396" height="303" alt="image" src="https://github.com/user-attachments/assets/94915534-2845-4fad-9bef-457853d4f7b0" />
 
-//paste your output here
+
 
 
 Result:
@@ -44,15 +76,42 @@ Algorithm:
  
 Program:
 
-//type your code here
+```python
+#include <stdio.h>
 
+struct numbers
+{
+    int a, b;
+};
+
+struct numbers add(struct numbers n)
+{
+    struct numbers sum;
+    sum.a = n.a + n.b;
+    return sum;
+}
+
+int main()
+{
+    struct numbers n, result;
+
+    printf("Enter two numbers: ");
+    scanf("%d %d", &n.a, &n.b);
+
+    result = add(n);
+
+    printf("Sum = %d", result.a);
+
+    return 0;
+}
+```
 
 
 
 Output:
 
+<img width="400" height="220" alt="image" src="https://github.com/user-attachments/assets/eebdeb1f-49ad-480b-8c4c-be3cfb6be679" />
 
-//paste your output here
 
 
 
@@ -85,25 +144,40 @@ Use scanf to input the file name into the name array.
 5.	Return 0 to indicate successful program execution.
  
 Program:
+```pyhton
+#include <stdio.h>
 
-//type your code here
+int main()
+{
+    FILE *p;
+    char name[100];
 
+    printf("Enter file name: ");
+    scanf("%s", name);
 
+    p = fopen(name, "w");
+
+    if (p == NULL)
+    {
+        printf("File creation failed");
+        return 1;
+    }
+
+    printf("File created successfully\n");
+    printf("File opened successfully\n");
+
+    fclose(p);
+
+    printf("File closed successfully");
+
+    return 0;
+}
+```
 
 
 Output:
 
-
-//paste your output here
-
-
-
-
-
-
-
-
-
+<img width="471" height="288" alt="image" src="https://github.com/user-attachments/assets/70403c46-fdd4-4edf-9928-f7e1436ec9a3" />
 
 
 Result:
@@ -132,18 +206,50 @@ Use scanf to input the file name into the name array and the number of strings i
 5.	Return 0 to indicate successful program execution.
  
 Program:
+```python
+#include <stdio.h>
 
-//type your code here
+int main()
+{
+    FILE *p;
+    char name[100], text[100];
+    int num, i;
 
+    printf("Enter file name: ");
+    scanf("%s", name);
 
+    printf("Enter number of strings: ");
+    scanf("%d", &num);
+
+    p = fopen(name, "w");
+
+    if (p == NULL)
+    {
+        printf("File opening failed");
+        return 1;
+    }
+
+    printf("File opened successfully\n");
+
+    for (i = 0; i < num; i++)
+    {
+        printf("Enter string: ");
+        scanf(" %[^\n]", text);
+        fputs(text, p);
+        fputs("\n", p);
+    }
+
+    fclose(p);
+
+    printf("Data added successfully");
+
+    return 0;
+}
+```
 
 
 Output:
-
-
-//paste your output here
-
-
+<img width="567" height="392" alt="image" src="https://github.com/user-attachments/assets/b9053012-bc45-4582-a286-fb93242caca8" />
 
 
 
@@ -187,17 +293,59 @@ Algorithm:
 
 Program:
 
-//type your code here
+```python
+#include <stdio.h>
+#include <stdlib.h>
 
+struct subject
+{
+    char name[50];
+    int marks;
+};
 
+int main()
+{
+    struct subject *s;
+    int n, i;
+
+    printf("Enter number of subjects: ");
+    scanf("%d", &n);
+
+    s = (struct subject *)malloc(n * sizeof(struct subject));
+
+    if (s == NULL)
+    {
+        printf("Memory allocation failed");
+        return 1;
+    }
+
+    for (i = 0; i < n; i++)
+    {
+        printf("Enter subject name: ");
+        scanf("%s", s[i].name);
+
+        printf("Enter marks: ");
+        scanf("%d", &s[i].marks);
+    }
+
+    printf("\nSubject Details:\n");
+
+    for (i = 0; i < n; i++)
+    {
+        printf("Subject: %s\n", s[i].name);
+        printf("Marks: %d\n", s[i].marks);
+    }
+
+    free(s);
+
+    return 0;
+}
+```
 
 
 Output:
 
-
-//paste your output here
-
-
+<img width="433" height="446" alt="image" src="https://github.com/user-attachments/assets/7649c8c9-c08f-4974-b67c-0d5e23ca60de" />
 
 
 
