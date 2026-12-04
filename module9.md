@@ -13,11 +13,36 @@ Algorithm:
  
 Program:
 
-//type your code here
+```python
+#include <stdio.h>
+
+int stack[5] = {10, 20, 30};
+int top = 2;
+
+void display()
+{
+    int i;
+
+    if (top == -1)
+        printf("Stack is empty");
+    else
+    {
+        for (i = top; i >= 0; i--)
+            printf("%.2f\n", (float)stack[i]);
+    }
+}
+
+int main()
+{
+    display();
+    return 0;
+}
+```
 
 Output:
 
-//paste your output here
+<img width="198" height="247" alt="image" src="https://github.com/user-attachments/assets/09630f88-2e0a-4db3-8732-8bc4ea64a7f2" />
+
 
 
 
@@ -35,13 +60,43 @@ Algorithm:
 4.	Call the push function as needed.
  
 Program:
+```python
+#include <stdio.h>
 
-//type your code here
+float stack[5];
+int top = -1;
 
+void push(float x)
+{
+    if (top == 4)
+        printf("Stack Overflow");
+    else
+    {
+        top++;
+        stack[top] = x;
+    }
+}
+
+int main()
+{
+    push(10.10);
+    push(20.20);
+    push(30.30);
+
+    printf("Stack elements:\n");
+
+    while (top != -1)
+    {
+        printf("%.2f\n", stack[top]);
+        top--;
+    }
+
+    return 0;
+}
+```
 Output:
 
-//paste your output here
-
+<img width="248" height="237" alt="image" src="https://github.com/user-attachments/assets/f91034e6-f38f-4a6a-b86c-385685c6185b" />
 
 
 
@@ -62,11 +117,37 @@ Algorithm:
  
 Program:
 
-//type your code here
+```python
+#include <stdio.h>
+
+float queue[5] = {10.10, 20.20, 30.30};
+int front = 0, rear = 2;
+
+void display()
+{
+    int i;
+
+    if (front == -1)
+        printf("Queue is empty");
+    else
+    {
+        for (i = front; i <= rear; i++)
+            printf("%.2f\n", queue[i]);
+    }
+}
+
+int main()
+{
+    display();
+    return 0;
+}
+```
 
 Output:
 
-//paste your output here
+
+<img width="218" height="236" alt="image" src="https://github.com/user-attachments/assets/82d267fd-45d7-46f6-a4e8-70bc0ed9989a" />
+
 
 
 Result:
@@ -86,11 +167,45 @@ Algorithm:
 
 Program:
 
-//type your code here
+```python
+#include <stdio.h>
+
+float queue[5];
+int front = -1, rear = -1;
+
+void enqueue(float x)
+{
+    if (rear == 4)
+        printf("Queue Overflow\n");
+    else
+    {
+        if (front == -1)
+            front = 0;
+
+        rear++;
+        queue[rear] = x;
+    }
+}
+
+int main()
+{
+    enqueue(10.10);
+    enqueue(20.20);
+    enqueue(30.30);
+
+    printf("Queue elements:\n");
+
+    for (int i = front; i <= rear; i++)
+        printf("%.2f\n", queue[i]);
+
+    return 0;
+}
+```
 
 Output:
 
-//paste your output here
+<img width="282" height="250" alt="image" src="https://github.com/user-attachments/assets/44dcc20e-a771-4336-a33a-08db01d9b420" />
+
 
 Result:
 Thus, the program to insert elements in queue using array is verified successfully.
@@ -121,11 +236,52 @@ o	After deletion, check if the front pointer has passed the rear pointer (front 
 
 Program:
 
-//type your code here
+```python
+#include <stdio.h>
+
+float queue[5] = {10.10, 20.20, 30.30};
+int front = 0, rear = 2;
+
+void dequeue()
+{
+    if (front == -1)
+        printf("Queue is empty");
+    else
+    {
+        printf("Deleted element: %.2f\n", queue[front]);
+
+        front++;
+
+        if (front > rear)
+        {
+            front = -1;
+            rear = -1;
+        }
+    }
+}
+
+int main()
+{
+    dequeue();
+
+    printf("Queue elements:\n");
+
+    if (front == -1)
+        printf("Queue is empty");
+    else
+    {
+        for (int i = front; i <= rear; i++)
+            printf("%.2f\n", queue[i]);
+    }
+
+    return 0;
+}
+```
 
 Output:
 
-//paste your output here
+<img width="285" height="247" alt="image" src="https://github.com/user-attachments/assets/bcb0dafd-fdf6-4071-93a6-1d0ea1ca04ae" />
+
 
 
 Result:
