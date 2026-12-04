@@ -16,15 +16,66 @@ Algorithm:
  
 Program:
 
-//type your code here
+```python
+#include <stdio.h>
 
+int main()
+{
+    int n;
 
+    printf("Enter a number: ");
+    scanf("%d", &n);
+
+    switch(n)
+    {
+        case 5:
+            printf("seventy one");
+            break;
+
+        case 6:
+            printf("seventy two");
+            break;
+
+        case 7:
+            printf("seventy three");
+            break;
+
+        case 8:
+            printf("seventy four");
+            break;
+
+        case 9:
+            printf("seventy five");
+            break;
+
+        case 10:
+            printf("seventy six");
+            break;
+
+        case 11:
+            printf("seventy seven");
+            break;
+
+        case 12:
+            printf("seventy eight");
+            break;
+
+        case 13:
+            printf("seventy nine");
+            break;
+
+        default:
+            printf("Greater than 13");
+    }
+
+    return 0;
+}
+```
 
 
 Output:
 
-
-//paste your output here
+<img width="306" height="226" alt="image" src="https://github.com/user-attachments/assets/12d51124-afc4-460d-b7b6-b4fcb706f8ac" />
 
 
 
@@ -47,17 +98,40 @@ Algorithm:
  
 Program:
 
-//type your code here
+```python
+#include <stdio.h>
 
+int main()
+{
+    char a[50];
+    int i, j, c;
 
+    printf("Enter a number: ");
+    scanf("%s", a);
 
+    for (i = 0; i <= 3; i++)
+    {
+        c = 0;
+
+        for (j = 0; a[j] != '\0'; j++)
+        {
+            if (a[j] == i + '0')
+            {
+                c++;
+            }
+        }
+
+        printf("%d ", c);
+    }
+
+    return 0;
+}
+```
 
 Output:
 
 
-//paste your output here
-
-
+<img width="322" height="180" alt="image" src="https://github.com/user-attachments/assets/646af18e-7a44-4242-8751-f2eeef51ce56" />
 
 
 
@@ -84,17 +158,90 @@ Free the memory allocated for each string in s Free the memory allocated for s
  
 Program:
 
-//type your code here
+```python
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
 
+int main()
+{
+    char **s, temp[100];
+    int n, i, j;
 
+    printf("Enter number of strings: ");
+    scanf("%d", &n);
+
+    s = (char **)malloc(n * sizeof(char *));
+
+    for (i = 0; i < n; i++)
+    {
+        s[i] = (char *)malloc(100 * sizeof(char));
+        scanf("%s", s[i]);
+    }
+
+    for (i = 0; i < n - 1; i++)
+    {
+        for (j = i + 1; j < n; j++)
+        {
+            if (strcmp(s[i], s[j]) > 0)
+            {
+                strcpy(temp, s[i]);
+                strcpy(s[i], s[j]);
+                strcpy(s[j], temp);
+            }
+        }
+    }
+
+    printf("Permutations:\n");
+
+    do
+    {
+        for (i = 0; i < n; i++)
+        {
+            printf("%s ", s[i]);
+        }
+        printf("\n");
+
+        i = n - 2;
+
+        while (i >= 0 && strcmp(s[i], s[i + 1]) >= 0)
+            i--;
+
+        if (i < 0)
+            break;
+
+        j = n - 1;
+
+        while (strcmp(s[j], s[i]) <= 0)
+            j--;
+
+        strcpy(temp, s[i]);
+        strcpy(s[i], s[j]);
+        strcpy(s[j], temp);
+
+        for (j = i + 1; j < n - 1 - (i + 1) + i + 1; j++)
+        {
+            strcpy(temp, s[j]);
+            strcpy(s[j], s[n - 1 - (j - (i + 1))]);
+            strcpy(s[n - 1 - (j - (i + 1))], temp);
+        }
+
+    } while (1);
+
+    for (i = 0; i < n; i++)
+        free(s[i]);
+
+    free(s);
+
+    return 0;
+}
+```
 
 
 Output:
 
 
-//paste your output here
-
-
+<img width="342" height="295" alt="image" src="https://github.com/user-attachments/assets/d34f5358-f0c4-4f12-9af8-7d4e0c73a274" />
 
 
 
@@ -117,16 +264,49 @@ Algorithm:
  
 Program:
 
-//type your code here
+```python
+#include <stdio.h>
 
+int main()
+{
+    int n, i, j, min, len;
+
+    printf("Enter a number: ");
+    scanf("%d", &n);
+
+    len = n * 2 - 1;
+
+    for (i = 0; i < len; i++)
+    {
+        for (j = 0; j < len; j++)
+        {
+            min = i;
+
+            if (j < min)
+                min = j;
+
+            if (len - 1 - i < min)
+                min = len - 1 - i;
+
+            if (len - 1 - j < min)
+                min = len - 1 - j;
+
+            printf("%d ", n - min);
+        }
+
+        printf("\n");
+    }
+
+    return 0;
+}
+```
 
 
 
 Output:
 
 
-//paste your output here
-
+<img width="285" height="332" alt="image" src="https://github.com/user-attachments/assets/bce59c45-eb30-4b7e-b510-2b9fd91b6151" />
 
 
 
@@ -156,16 +336,36 @@ o	Call the square() function and display the result.
 
 Program:
 
-//type your code here
+```python
+#include <stdio.h>
 
+int square()
+{
+    int n;
 
+    printf("Enter a number: ");
+    scanf("%d", &n);
+
+    return n * n;
+}
+
+int main()
+{
+    int result;
+
+    result = square();
+
+    printf("Square = %d", result);
+
+    return 0;
+}
+```
 
 
 Output:
 
 
-//paste your output here
-
+<img width="272" height="217" alt="image" src="https://github.com/user-attachments/assets/c1c1a40f-e7fb-4786-a8e0-968c34b66e57" />
 
 
 
