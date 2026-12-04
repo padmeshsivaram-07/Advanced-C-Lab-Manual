@@ -15,11 +15,65 @@ Algorithm:
  
 Program:
 
-//type your code here
+```python
+#include <stdio.h>
+#include <stdlib.h>
+
+struct Node
+{
+    int data;
+    struct Node *next;
+};
+
+struct Node *head = NULL;
+
+void display()
+{
+    struct Node *p = head;
+
+    if (p == NULL)
+        printf("Stack is empty");
+
+    while (p != NULL)
+    {
+        printf("%d\n", p->data);
+        p = p->next;
+    }
+}
+
+int main()
+{
+    struct Node *a, *b, *c;
+
+    a = malloc(sizeof(struct Node));
+    b = malloc(sizeof(struct Node));
+    c = malloc(sizeof(struct Node));
+
+    a->data = 10;
+    a->next = b;
+
+    b->data = 20;
+    b->next = c;
+
+    c->data = 30;
+    c->next = NULL;
+
+    head = c;
+    c->next = b;
+    b->next = a;
+    a->next = NULL;
+
+    display();
+
+    return 0;
+}
+
+```
 
 Output:
 
-//paste your output here
+<img width="157" height="230" alt="image" src="https://github.com/user-attachments/assets/0e8ff803-713f-430f-87e1-2bd8e103342e" />
+
 
 
 Result:
@@ -40,11 +94,75 @@ Algorithm:
  
 Program:
 
-//type your code here
+```python
+#include <stdio.h>
+#include <stdlib.h>
+
+struct Node
+{
+    int data;
+    struct Node *next;
+};
+
+struct Node *head = NULL;
+
+void pop()
+{
+    struct Node *temp;
+
+    if (head == NULL)
+        printf("Stack is empty");
+    else
+    {
+        temp = head;
+        printf("Popped element: %d\n", head->data);
+        head = head->next;
+        free(temp);
+    }
+}
+
+void display()
+{
+    struct Node *p = head;
+
+    while (p != NULL)
+    {
+        printf("%d\n", p->data);
+        p = p->next;
+    }
+}
+
+int main()
+{
+    struct Node *a, *b, *c;
+
+    a = malloc(sizeof(struct Node));
+    b = malloc(sizeof(struct Node));
+    c = malloc(sizeof(struct Node));
+
+    a->data = 10;
+    a->next = NULL;
+
+    b->data = 20;
+    b->next = a;
+
+    c->data = 30;
+    c->next = b;
+
+    head = c;
+
+    pop();
+
+    printf("Stack elements:\n");
+    display();
+
+    return 0;
+}
+```
 
 Output:
 
-//paste your output here
+<img width="270" height="210" alt="image" src="https://github.com/user-attachments/assets/392dbbbd-f388-499c-a23a-0f07ebee3226" />
 
 
 
@@ -64,11 +182,61 @@ Algorithm:
  
 Program:
 
-//type your code here
+```python
+#include <stdio.h>
+#include <stdlib.h>
+
+struct Node
+{
+    int data;
+    struct Node *next;
+};
+
+struct Node *front = NULL;
+
+void display()
+{
+    struct Node *p = front;
+
+    if (p == NULL)
+        printf("Queue is empty");
+
+    while (p != NULL)
+    {
+        printf("%d\n", p->data);
+        p = p->next;
+    }
+}
+
+int main()
+{
+    struct Node *a, *b, *c;
+
+    a = malloc(sizeof(struct Node));
+    b = malloc(sizeof(struct Node));
+    c = malloc(sizeof(struct Node));
+
+    a->data = 10;
+    a->next = b;
+
+    b->data = 20;
+    b->next = c;
+
+    c->data = 30;
+    c->next = NULL;
+
+    front = a;
+
+    display();
+
+    return 0;
+}
+```
 
 Output:
 
-//paste your output here
+<img width="212" height="227" alt="image" src="https://github.com/user-attachments/assets/12ff34a7-52e1-4bcc-9b85-cfe531079d18" />
+
 
 Result:
 Thus, the program to display queue elements using linked list is verified successfully.
@@ -90,11 +258,66 @@ Algorithm:
  
 Program:
 
-//type your code here
+```python
+#include <stdio.h>
+#include <stdlib.h>
+
+struct Node
+{
+    int data;
+    struct Node *next;
+};
+
+struct Node *front = NULL;
+struct Node *rear = NULL;
+
+void enqueue(int x)
+{
+    struct Node *p;
+
+    p = malloc(sizeof(struct Node));
+
+    p->data = x;
+    p->next = NULL;
+
+    if (front == NULL)
+    {
+        front = rear = p;
+    }
+    else
+    {
+        rear->next = p;
+        rear = p;
+    }
+}
+
+void display()
+{
+    struct Node *p = front;
+
+    while (p != NULL)
+    {
+        printf("%d\n", p->data);
+        p = p->next;
+    }
+}
+
+int main()
+{
+    enqueue(10);
+    enqueue(20);
+    enqueue(30);
+
+    display();
+
+    return 0;
+}
+```
 
 Output:
 
-//paste your output here
+<img width="212" height="227" alt="Screenshot 2026-12-04 103534" src="https://github.com/user-attachments/assets/98599913-751c-4820-88a1-703507e26339" />
+
 
 Result:
 Thus, the program to insert elements in queue using linked list is verified successfully.
@@ -117,11 +340,56 @@ o	If the queue is not empty, return the data stored in the front node of the lin
 
 Program:
 
-//type your code here
+```python
+#include <stdio.h>
+#include <stdlib.h>
 
+struct Node
+{
+    int data;
+    struct Node *next;
+};
+
+struct Node *front = NULL;
+
+int peek()
+{
+    if (front == NULL)
+    {
+        printf("Queue is empty");
+        return -1;
+    }
+
+    return front->data;
+}
+
+int main()
+{
+    struct Node *a, *b, *c;
+
+    a = malloc(sizeof(struct Node));
+    b = malloc(sizeof(struct Node));
+    c = malloc(sizeof(struct Node));
+
+    a->data = 10;
+    a->next = b;
+
+    b->data = 20;
+    b->next = c;
+
+    c->data = 30;
+    c->next = NULL;
+
+    front = a;
+
+    printf("Peek element: %d", peek());
+
+    return 0;
+}
+```
 Output:
 
-//paste your output here
+<img width="300" height="142" alt="image" src="https://github.com/user-attachments/assets/aedb9ba8-5107-4495-9891-4e1ef73576ef" />
 
 
 
